@@ -1,0 +1,7 @@
+docker compose run --remove-orphans ---- for all commands
+terraform fmt -check -recursive -> indicates that there is not formated file
+terraform init -> initialize, the main.tf file should be in the workspace dir
+terraform validate -> validating the tf conf file
+terraform plan -> that will create execution plan to c/out the tasks
+terraform apply -var-file=filename.tfvars
+terraform destroy - > removing the resourses

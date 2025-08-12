@@ -1,0 +1,27 @@
+services:
+  # terraform:
+  #   image: hashicorp/terraform:latest
+  #   container_name: terraform
+  #   volumes:
+  #     - ./workspace:/workspace
+  #     - /var/run/docker.sock:/var/run/docker.sock # <--- Give access to host Docker daemon
+  #   working_dir: /workspace
+  #   stdin_open: true
+  #   tty: true
+
+  # azurecli:
+  #   image: mcr.microsoft.com/azure-cli:latest
+  #   container_name: azurecli
+  #   volumes:
+  #     - "C:/Users/user/.azure:/root/.azure"
+  #   entrypoint: [ "tail", "-f", "/dev/null" ]
+
+  azure-terra:
+    image: azure-terra
+    volumes:
+      - ./workspace:/workspace
+      - "C:/Users/user/.azure:/root/.azure" # <--- Mount Azure CLI config directory
+      - /var/run/docker.sock:/var/run/docker.sock # <--- Give access to host Docker daemon
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
